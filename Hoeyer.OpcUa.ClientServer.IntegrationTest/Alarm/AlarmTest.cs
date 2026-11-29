@@ -11,7 +11,7 @@ namespace Hoeyer.OpcUa.IntegrationTest.Alarm;
 
 [DependsOn<ConfigurationCompatibilityTest>]
 [DependsOn<ServerHealthTest>]
-[ClassDataSource<RuntimeSelectedServer>(Shared = SharedType.PerTestSession)]
+[ClassDataSource<RuntimeSelectedServer>(Shared = SharedType.PerClass)]
 public sealed class AlarmTest(RuntimeSelectedServer fixture)
 {
     private readonly IEntityNodeManager _manager = fixture.GetService<IEntityManagerHolder<AlarmTestEntity>>().Manager!;
@@ -45,7 +45,7 @@ public sealed class AlarmTest(RuntimeSelectedServer fixture)
     private async Task WriteAlarmValue(int value, CancellationToken token)
     {
         _alarm.OnStateChanged += (_, _, _) => { };
-        await _writer.AssignEntityProperties(nameof(AlarmTestEntity.ALARM_THRESHOLD), new Variant(value), token);
+        await _writer.AssignEntityProperties(nameof(AlarmTestEntity.Value), new Variant(value), token);
         await _alarm.ClearChangeMasksAsync(_entityServer.DefaultContext, true, token);
     }
 
