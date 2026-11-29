@@ -46,7 +46,7 @@ public sealed class EntityAnalyzer() : ConcurrentAnalyzer([
                 EnumDeclarationSyntax => true,
                 MethodDeclarationSyntax => true,
                 TypeDeclarationSyntax => true,
-                FieldDeclarationSyntax => true,
+                FieldDeclarationSyntax field => IsConstOrStatic(field),
                 var _ => false
             }).ToList();
 
@@ -67,6 +67,12 @@ public sealed class EntityAnalyzer() : ConcurrentAnalyzer([
             .ToList();
 
         return errors;
+    }
+
+    private static bool IsConstOrStatic(FieldDeclarationSyntax arg)
+    {
+        return arg.Modifiers.Any(modifier =>
+            modifier.Kind().Equals(SyntaxKind.ConstKeyword) || modifier.Kind().Equals(SyntaxKind.StaticKeyword));
     }
 
     private static IEnumerable<Diagnostic> NullabilityViolations(List<MemberDeclarationSyntax> supportedMembers)
