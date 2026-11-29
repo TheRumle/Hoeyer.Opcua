@@ -6,6 +6,6 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Hoeyer.OpcUa.IntegrationTest;
 
 [InheritsTests]
-public sealed class FullSimulationResolutionTest() : DependencyResolutionTest(
+public sealed class FullServiceResolutionTest() : DependencyResolutionTest(
     ServiceInjectionAttribute.Services.ServiceProvider.GetRequiredService<IServiceCollection>(),
     typeof(DifferentFieldsEntity));
