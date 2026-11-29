@@ -47,17 +47,6 @@ public static class EntitySourceCodeDefinitions
         using System;
         using System.Collections.Generic;
         using Hoeyer.OpcUa.Core;
-        [OpcUaEntity]
-        public class FullyQualifiedLongAttributeName
-        {
-            public string MyString { get; set; } = "";
-        }
-        """,
-        """
-        namespace Test;
-        using System;
-        using System.Collections.Generic;
-        using Hoeyer.OpcUa.Core;
         public enum Position
         {
             OverThere,
@@ -69,6 +58,26 @@ public static class EntitySourceCodeDefinitions
         public sealed class EnumSupport
         {
             public Position Position { get; set; }
+        }
+        """,
+        """
+        namespace Hoeyer.OpcUa.Fixtures.Server.Entities;
+        using Hoeyer.OpcUa.Core;
+        [OpcUaEntity]
+        public class ConstField
+        {
+            public const int CONSTVALUE = 1; 
+            public int Value { get; set; }
+        }
+        """,
+        """
+        namespace Hoeyer.OpcUa.Fixtures.Server.Entities;
+        using Hoeyer.OpcUa.Core;
+        [OpcUaEntity]
+        public class StaticField
+        {
+            public static int ALARM_THRESHOLD = 1; 
+            public int Value { get; set; }
         }
         """
     ];

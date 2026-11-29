@@ -9,7 +9,6 @@
     <ItemGroup>
         <PackageReference Include="JetBrains.Annotations"/>
         <PackageReference Include="Microsoft.Extensions.Logging.Abstractions"/>
-        <PackageReference Include="System.Collections.Immutable"/>
         <PackageReference Include="System.Threading.Channels"/>
     </ItemGroup>
 

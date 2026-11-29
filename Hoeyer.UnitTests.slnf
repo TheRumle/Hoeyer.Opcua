@@ -1,6 +1,6 @@
 {
   "solution": {
-    "path": "Hoeyer.OpcUa.sln",
+    "path": "Hoeyer.OpcUa.slnx",
     "projects": [
       "Hoeyer.Common.Test\\Hoeyer.Common.Test.csproj",
       "Hoeyer.OpcUa.CompileTime.Test\\Hoeyer.OpcUa.CompileTime.Test.csproj",

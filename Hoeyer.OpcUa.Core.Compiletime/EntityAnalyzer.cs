@@ -46,6 +46,7 @@ public sealed class EntityAnalyzer() : ConcurrentAnalyzer([
                 EnumDeclarationSyntax => true,
                 MethodDeclarationSyntax => true,
                 TypeDeclarationSyntax => true,
+                FieldDeclarationSyntax => true,
                 var _ => false
             }).ToList();
 

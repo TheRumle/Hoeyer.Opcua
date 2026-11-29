@@ -29,7 +29,10 @@ internal sealed class AlarmSetupConfigurator<T> : INodeConfigurator<T>
                     new LocalizedText("Initialized"));
 
                 property.OnWriteValue +=
-                    (systemContext, node, range, encoding,
+                    (systemContext,
+                        node,
+                        range,
+                        encoding,
                         ref value,
                         ref code,
                         ref timestamp
@@ -38,7 +41,7 @@ internal sealed class AlarmSetupConfigurator<T> : INodeConfigurator<T>
                         double val = value.GetDouble();
                         if (val is not 0)
                         {
-                            EvaluateAlarm(val, alarmNode);
+                            EvaluateAlarm(context, val, alarmNode);
                         }
 
                         return ServiceResult.Good;
@@ -47,8 +50,22 @@ internal sealed class AlarmSetupConfigurator<T> : INodeConfigurator<T>
         });
     }
 
-    private static void EvaluateAlarm(double val, LimitAlarmState alarmNode)
+    private static void EvaluateAlarm(
+        ISystemContext context,
+        double value,
+        LimitAlarmState alarm)
     {
-        throw new NotImplementedException();
+        var active = value > alarm.HighLimit?.Value;
+
+        var wasActive = alarm.ActiveState?.Id?.Value ?? false;
+
+        if (active == wasActive)
+            return;
+
+        alarm.SetActiveState(
+            context,
+            active);
+
+        alarm.ClearChangeMasks(context, true);
     }
 }

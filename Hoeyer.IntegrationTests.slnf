@@ -1,8 +1,8 @@
 {
   "solution": {
-    "path": "Hoeyer.OpcUa.sln",
+    "path": "Hoeyer.OpcUa.slnx",
     "projects": [
-      "Hoeyer.OpcUaClientServer.IntegrationTest\\Hoeyer.OpcUaClientServer.IntegrationTest.csproj"
+      "Hoeyer.OpcUa.ClientServer.IntegrationTest\\Hoeyer.OpcUa.ClientServer.IntegrationTest.csproj"
     ]
   }
 }

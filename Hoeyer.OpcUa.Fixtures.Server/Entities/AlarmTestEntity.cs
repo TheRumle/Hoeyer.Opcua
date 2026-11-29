@@ -6,6 +6,7 @@ namespace Hoeyer.OpcUa.Fixtures.Server.Entities;
 [OpcUaEntity]
 public class AlarmTestEntity
 {
-    [MaximumThresholdExceededAlarm(0, 1, "MyAlarm", AlarmSeverity.Critical)]
+    public const int ALARM_THRESHOLD = 1; 
+    [MaximumThresholdExceededAlarm(0, ALARM_THRESHOLD, "MyAlarm", AlarmSeverity.Critical)]
     public int Value { get; set; }
 }
