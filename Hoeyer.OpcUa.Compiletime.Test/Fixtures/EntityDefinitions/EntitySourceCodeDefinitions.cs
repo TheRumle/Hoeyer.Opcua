@@ -157,6 +157,17 @@ public static class EntitySourceCodeDefinitions
         {
             public event Func<int, int, string> function;
         }
+        """,
+        """
+        namespace Test;
+        using System;
+        using System.Collections.Generic;
+        using Hoeyer.OpcUa.Core;
+        [OpcUaEntity]
+        public class NonConstField
+        {
+            public int MyInt = 2;
+        }
         """
     ];
 
