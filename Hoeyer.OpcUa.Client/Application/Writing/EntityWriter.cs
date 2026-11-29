@@ -9,7 +9,7 @@ using Opc.Ua;
 namespace Hoeyer.OpcUa.Client.Application.Writing;
 
 public sealed class EntityWriter<TEntity>(
-    ILogger<IEntityWriter<TEntity>> logger,
+    ILogger<EntityWriter<TEntity>> logger,
     IEntityTranslator<TEntity> translator,
     IEntitySessionFactory factory,
     IEntityBrowser<TEntity> browser) : IEntityWriter<TEntity>
@@ -20,6 +20,22 @@ public sealed class EntityWriter<TEntity>(
         translator.AssignToStructure(entity, valuesToWrite);
         var values = valuesToWrite.Properties.Values.Select(CreateWriteValue);
         await WriteValues(cancellationToken, values);
+    }
+    
+    public async Task AssignEntityProperties(IEnumerable<(string propertyName, Variant propertyValue)> entityState,
+        CancellationToken cancellationToken = default)
+    {
+        var structure = await browser.GetNodeStructure(cancellationToken);
+        Dictionary<string, WriteValue> toWrite = new();
+
+        foreach (var (key, value) in entityState)
+        {
+            var s = structure.Properties[key];
+            s.Value = value;
+            toWrite[key] = CreateWriteValue(s);
+        }
+
+        await WriteValues(cancellationToken, toWrite.Values);
     }
 
 

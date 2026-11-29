@@ -5,6 +5,7 @@ using Hoeyer.OpcUa.Client.Application.Subscriptions;
 using Hoeyer.OpcUa.Fixtures.Server.ServerFixture;
 using Hoeyer.OpcUa.IntegrationTest.Configuration;
 using JetBrains.Annotations;
+using Opc.Ua;
 using Playground.Modelling.Models;
 
 namespace Playground.Application.EndToEndTest.Subscription;
@@ -68,8 +69,9 @@ public sealed class EntitySubscriptionManagerTest(RuntimeSelectedServer fixture)
 
     private async Task WriteNode()
     {
+        var value = new Variant(EXPECTED_STRING_VALUE);
         var writer = fixture.GetService<IEntityWriter<Gantry>>();
-        await writer.AssignEntityProperties([(nameof(Gantry.StringValue), EXPECTED_STRING_VALUE)]);
+        await writer.AssignEntityProperties([(nameof(Gantry.StringValue), value)]);
     }
 
     private sealed record ChannelSubscription(
