@@ -9,6 +9,7 @@ public sealed class UnsupportedTypesSourceCodeGeneratorAttribute : DataSourceGen
     protected override IEnumerable<Func<EntitySourceCode>> GenerateDataSources(
         DataGeneratorMetadata dataGeneratorMetadata)
     {
-        return EntitySourceCodeDefinitions.UnsupportedTypes.Select(source => (Func<EntitySourceCode>)(() => source));
+        return EntitySourceCodeDefinitions.UnsupportedTypes.OrderBy(e => e.Type)
+            .Select(source => (Func<EntitySourceCode>)(() => source));
     }
 }

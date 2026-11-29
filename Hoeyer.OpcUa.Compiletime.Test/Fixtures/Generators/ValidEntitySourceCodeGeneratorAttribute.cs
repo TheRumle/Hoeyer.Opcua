@@ -7,5 +7,5 @@ public sealed class ValidEntitySourceCodeGeneratorAttribute : DataSourceGenerato
 {
     protected override IEnumerable<Func<EntitySourceCode>>
         GenerateDataSources(DataGeneratorMetadata dataGeneratorMetadata) =>
-        EntitySourceCodeDefinitions.ValidEntities.SelectFunc();
+        EntitySourceCodeDefinitions.ValidEntities.OrderBy(e => e.Type).SelectFunc();
 }
