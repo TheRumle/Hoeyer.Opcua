@@ -51,13 +51,13 @@ public sealed class EntityNodeAlarmAssigner<T>(IEntityTypeModel<T> model) : IEnt
         return alarmNode;
     }
 
-    private static PropertyState<T> CreateLimitNode<T, TVariantBuilder>
+    private static PropertyState<StateType> CreateLimitNode<StateType, TVariantBuilder>
     (
-        T value,
+        StateType value,
         ExclusiveLimitAlarmState alarmNode
-    ) where TVariantBuilder : struct, IVariantBuilder<T>
+    ) where TVariantBuilder : struct, IVariantBuilder<StateType>
     {
-        var state = PropertyState<T>.With<TVariantBuilder>(alarmNode);
+        var state = PropertyState<StateType>.With<TVariantBuilder>(alarmNode);
         state.Value = value;
         return state;
     }
